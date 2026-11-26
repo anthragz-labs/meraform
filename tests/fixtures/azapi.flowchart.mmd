@@ -1,0 +1,52 @@
+flowchart TB
+    subgraph mg_landingzones["MG landingzones"]
+        subgraph mg_corp["[+] MG Corp"]
+            subgraph sub_33333333_3333_3333_3333_333333333333["Subscription 33333333…"]
+                subgraph rg_rg_corp_app["RG rg-corp-app"]
+                    res_id_corp["[+] id-corp (managed identity)"]
+                    res_kv_corp["[+] kv-corp (key vault)"]
+                    res_nsg_corp["[+] nsg-corp (nsg)"]
+                    subgraph res_vnet_corp["[+] vnet-corp (vnet)"]
+                        subgraph res_snet_pe["[+] snet-pe (subnet)"]
+                            res_pe_kv_corp["[+] pe-kv-corp (private endpoint)"]
+                        end
+                    end
+                end
+            end
+        end
+    end
+    subgraph bucket_management_group_not_in_plan["Management group (not in plan)"]
+        subgraph sub_22222222_2222_2222_2222_222222222222["Subscription 22222222…"]
+            subgraph rg_rg_hub_net["RG rg-hub-net"]
+                res_vnet_hub["[ext] vnet-hub (vnet)"]
+            end
+            subgraph rg_rg_mgmt["RG rg-mgmt"]
+                res_law_central["[ext] law-central (log analytics)"]
+            end
+        end
+    end
+
+    res_id_corp -->|"+ role"| res_kv_corp
+    res_kv_corp -.->|"+ diagnostics"| res_law_central
+    res_pe_kv_corp -->|"key vault"| res_kv_corp
+    res_snet_pe -->|"nsg"| res_nsg_corp
+    res_vnet_corp <-.->|"+ peering"| res_vnet_hub
+
+    classDef create fill:#e6f4ea,stroke:#1e8e3e,color:#0d3d1b
+    classDef update fill:#fef7e0,stroke:#e37400,color:#4a2c00
+    classDef delete fill:#fce8e6,stroke:#d93025,color:#5c0f0a
+    classDef replace fill:#f3e8fd,stroke:#8430ce,color:#35134f
+    classDef external fill:#f1f3f4,stroke:#80868b,color:#3c4043,stroke-dasharray:5 3
+    classDef noop fill:#ffffff,stroke:#5f6368,color:#202124
+    class res_id_corp,res_kv_corp,res_nsg_corp,res_pe_kv_corp create
+    class res_vnet_hub,res_law_central external
+    style res_snet_pe fill:#e6f4ea,stroke:#1e8e3e,stroke-width:2px,color:#0d3d1b
+    style res_vnet_corp fill:#e6f4ea,stroke:#1e8e3e,stroke-width:2px,color:#0d3d1b
+    style rg_rg_corp_app fill:#f7faff,stroke:#5f6368,stroke-width:1px,color:#202124
+    style sub_33333333_3333_3333_3333_333333333333 fill:#eef3fd,stroke:#5f6368,stroke-width:1px,color:#202124
+    style mg_corp fill:#e6f4ea,stroke:#1e8e3e,stroke-width:1px,color:#0d3d1b
+    style mg_landingzones fill:#f8f9fa,stroke:#5f6368,stroke-width:1px,color:#202124
+    style rg_rg_hub_net fill:#f7faff,stroke:#5f6368,stroke-width:1px,color:#202124
+    style rg_rg_mgmt fill:#f7faff,stroke:#5f6368,stroke-width:1px,color:#202124
+    style sub_22222222_2222_2222_2222_222222222222 fill:#eef3fd,stroke:#5f6368,stroke-width:1px,color:#202124
+    style bucket_management_group_not_in_plan fill:#f8f9fa,stroke:#5f6368,stroke-width:1px,color:#202124,stroke-dasharray:5 3

@@ -1,0 +1,9 @@
+{
+  "subscriptions": {
+    "11111111-1111-1111-1111-111111111111": { "name": "spoke-prod", "management_group": "landingzones" }
+  },
+  "management_groups": { "landingzones": { "display_name": "Landing Zones", "parent": "platform" } },
+  "hide_types": ["azurerm_monitor_diagnostic_setting"],
+  "show_types": ["azurerm_key_vault_secret"],
+  "icons": { "azurerm_kubernetes_cluster": "logos:kubernetes" }
+}

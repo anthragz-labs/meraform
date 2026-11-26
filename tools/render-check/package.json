@@ -1,0 +1,7 @@
+{
+  "name": "meraform-render-check",
+  "private": true,
+  "description": "Render a .mmd file with real mermaid in headless Chromium; report parse errors, size and overlapping groups",
+  "scripts": { "check": "node render.js" },
+  "dependencies": { "mermaid": "^12.3.0", "playwright-core": "^1.50.0" }
+}

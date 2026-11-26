@@ -1,0 +1,668 @@
+{
+ "format_version": "1.2",
+ "terraform_version": "1.9.8",
+ "variables": {},
+ "planned_values": {
+  "root_module": {}
+ },
+ "resource_changes": [
+  {
+   "address": "azapi_resource.mg_corp",
+   "mode": "managed",
+   "type": "azapi_resource",
+   "name": "mg_corp",
+   "provider_name": "registry.terraform.io/azure/azapi",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "type": "Microsoft.Management/managementGroups@2023-04-01",
+     "name": "corp",
+     "parent_id": "/",
+     "body": {
+      "properties": {
+       "displayName": "Corp",
+       "details": {
+        "parent": {
+         "id": "/providers/Microsoft.Management/managementGroups/landingzones"
+        }
+       }
+      }
+     }
+    },
+    "after_unknown": {}
+   }
+  },
+  {
+   "address": "azapi_resource.mg_sub",
+   "mode": "managed",
+   "type": "azapi_resource",
+   "name": "mg_sub",
+   "provider_name": "registry.terraform.io/azure/azapi",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "type": "Microsoft.Management/managementGroups/subscriptions@2023-04-01",
+     "name": "33333333-3333-3333-3333-333333333333",
+     "parent_id": null,
+     "body": {}
+    },
+    "after_unknown": {}
+   }
+  },
+  {
+   "address": "azapi_resource.rg",
+   "mode": "managed",
+   "type": "azapi_resource",
+   "name": "rg",
+   "provider_name": "registry.terraform.io/azure/azapi",
+   "change": {
+    "actions": [
+     "no-op"
+    ],
+    "before": {
+     "type": "Microsoft.Resources/resourceGroups@2024-03-01",
+     "name": "rg-corp-app",
+     "parent_id": "/subscriptions/33333333-3333-3333-3333-333333333333",
+     "location": "westeurope",
+     "id": "/subscriptions/33333333-3333-3333-3333-333333333333/resourceGroups/rg-corp-app"
+    },
+    "after": {
+     "type": "Microsoft.Resources/resourceGroups@2024-03-01",
+     "name": "rg-corp-app",
+     "parent_id": "/subscriptions/33333333-3333-3333-3333-333333333333",
+     "location": "westeurope",
+     "id": "/subscriptions/33333333-3333-3333-3333-333333333333/resourceGroups/rg-corp-app"
+    },
+    "after_unknown": {}
+   }
+  },
+  {
+   "address": "azapi_resource.vnet",
+   "mode": "managed",
+   "type": "azapi_resource",
+   "name": "vnet",
+   "provider_name": "registry.terraform.io/azure/azapi",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "type": "Microsoft.Network/virtualNetworks@2024-01-01",
+     "name": "vnet-corp",
+     "parent_id": "/subscriptions/33333333-3333-3333-3333-333333333333/resourceGroups/rg-corp-app",
+     "body": {
+      "properties": {
+       "addressSpace": {
+        "addressPrefixes": [
+         "10.2.0.0/16"
+        ]
+       }
+      }
+     }
+    },
+    "after_unknown": {}
+   }
+  },
+  {
+   "address": "azapi_resource.nsg",
+   "mode": "managed",
+   "type": "azapi_resource",
+   "name": "nsg",
+   "provider_name": "registry.terraform.io/azure/azapi",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "type": "Microsoft.Network/networkSecurityGroups@2024-01-01",
+     "name": "nsg-corp",
+     "parent_id": "/subscriptions/33333333-3333-3333-3333-333333333333/resourceGroups/rg-corp-app",
+     "body": {}
+    },
+    "after_unknown": {}
+   }
+  },
+  {
+   "address": "azapi_resource.snet",
+   "mode": "managed",
+   "type": "azapi_resource",
+   "name": "snet",
+   "provider_name": "registry.terraform.io/azure/azapi",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "type": "Microsoft.Network/virtualNetworks/subnets@2024-01-01",
+     "name": "snet-pe",
+     "parent_id": null,
+     "body": {
+      "properties": {
+       "networkSecurityGroup": {
+        "id": null
+       }
+      }
+     }
+    },
+    "after_unknown": {}
+   }
+  },
+  {
+   "address": "azapi_resource.peer",
+   "mode": "managed",
+   "type": "azapi_resource",
+   "name": "peer",
+   "provider_name": "registry.terraform.io/azure/azapi",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "type": "Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2024-01-01",
+     "name": "corp-to-hub",
+     "parent_id": null,
+     "body": {
+      "properties": {
+       "remoteVirtualNetwork": {
+        "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-hub-net/providers/Microsoft.Network/virtualNetworks/vnet-hub"
+       }
+      }
+     }
+    },
+    "after_unknown": {}
+   }
+  },
+  {
+   "address": "azapi_resource.kv",
+   "mode": "managed",
+   "type": "azapi_resource",
+   "name": "kv",
+   "provider_name": "registry.terraform.io/azure/azapi",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "type": "Microsoft.KeyVault/vaults@2023-07-01",
+     "name": "kv-corp",
+     "parent_id": "/subscriptions/33333333-3333-3333-3333-333333333333/resourceGroups/rg-corp-app",
+     "body": {}
+    },
+    "after_unknown": {}
+   }
+  },
+  {
+   "address": "azapi_resource.pe",
+   "mode": "managed",
+   "type": "azapi_resource",
+   "name": "pe",
+   "provider_name": "registry.terraform.io/azure/azapi",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "type": "Microsoft.Network/privateEndpoints@2024-01-01",
+     "name": "pe-kv-corp",
+     "parent_id": "/subscriptions/33333333-3333-3333-3333-333333333333/resourceGroups/rg-corp-app",
+     "body": {
+      "properties": {
+       "subnet": {
+        "id": null
+       },
+       "privateLinkServiceConnections": [
+        {
+         "properties": {
+          "privateLinkServiceId": null
+         }
+        }
+       ]
+      }
+     }
+    },
+    "after_unknown": {}
+   }
+  },
+  {
+   "address": "azapi_resource.id",
+   "mode": "managed",
+   "type": "azapi_resource",
+   "name": "id",
+   "provider_name": "registry.terraform.io/azure/azapi",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "type": "Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31",
+     "name": "id-corp",
+     "parent_id": "/subscriptions/33333333-3333-3333-3333-333333333333/resourceGroups/rg-corp-app",
+     "body": {}
+    },
+    "after_unknown": {}
+   }
+  },
+  {
+   "address": "azapi_resource.ra",
+   "mode": "managed",
+   "type": "azapi_resource",
+   "name": "ra",
+   "provider_name": "registry.terraform.io/azure/azapi",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "type": "Microsoft.Authorization/roleAssignments@2022-04-01",
+     "name": "ra-kv",
+     "parent_id": null,
+     "body": {
+      "properties": {
+       "principalId": null
+      }
+     }
+    },
+    "after_unknown": {}
+   }
+  },
+  {
+   "address": "azapi_resource.diag",
+   "mode": "managed",
+   "type": "azapi_resource",
+   "name": "diag",
+   "provider_name": "registry.terraform.io/azure/azapi",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "type": "Microsoft.Insights/diagnosticSettings@2021-05-01-preview",
+     "name": "diag-kv",
+     "parent_id": null,
+     "body": {
+      "properties": {
+       "workspaceId": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-mgmt/providers/Microsoft.OperationalInsights/workspaces/law-central"
+      }
+     }
+    },
+    "after_unknown": {}
+   }
+  },
+  {
+   "address": "azapi_resource.lock",
+   "mode": "managed",
+   "type": "azapi_resource",
+   "name": "lock",
+   "provider_name": "registry.terraform.io/azure/azapi",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "type": "Microsoft.Authorization/locks@2020-05-01",
+     "name": "lock",
+     "parent_id": "/subscriptions/33333333-3333-3333-3333-333333333333/resourceGroups/rg-corp-app",
+     "body": {}
+    },
+    "after_unknown": {}
+   }
+  },
+  {
+   "address": "azapi_update_resource.patch",
+   "mode": "managed",
+   "type": "azapi_update_resource",
+   "name": "patch",
+   "provider_name": "registry.terraform.io/azure/azapi",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "type": "Microsoft.KeyVault/vaults@2023-07-01"
+    },
+    "after_unknown": {}
+   }
+  }
+ ],
+ "prior_state": {
+  "format_version": "1.0",
+  "values": {
+   "root_module": {
+    "resources": [],
+    "child_modules": []
+   }
+  }
+ },
+ "configuration": {
+  "provider_config": {
+   "azapi": {
+    "name": "azapi",
+    "full_name": "registry.terraform.io/azure/azapi"
+   }
+  },
+  "root_module": {
+   "resources": [
+    {
+     "address": "azapi_resource.mg_corp",
+     "mode": "managed",
+     "type": "azapi_resource",
+     "name": "mg_corp",
+     "provider_config_key": "azapi",
+     "expressions": {
+      "type": {
+       "constant_value": "Microsoft.Management/managementGroups@2023-04-01"
+      },
+      "body": {
+       "constant_value": {
+        "properties": {
+         "displayName": "Corp",
+         "details": {
+          "parent": {
+           "id": "/providers/Microsoft.Management/managementGroups/landingzones"
+          }
+         }
+        }
+       }
+      }
+     },
+     "schema_version": 0
+    },
+    {
+     "address": "azapi_resource.mg_sub",
+     "mode": "managed",
+     "type": "azapi_resource",
+     "name": "mg_sub",
+     "provider_config_key": "azapi",
+     "expressions": {
+      "type": {
+       "constant_value": "Microsoft.Management/managementGroups/subscriptions@2023-04-01"
+      },
+      "parent_id": {
+       "references": [
+        "azapi_resource.mg_corp.id",
+        "azapi_resource.mg_corp"
+       ]
+      }
+     },
+     "schema_version": 0
+    },
+    {
+     "address": "azapi_resource.rg",
+     "mode": "managed",
+     "type": "azapi_resource",
+     "name": "rg",
+     "provider_config_key": "azapi",
+     "expressions": {
+      "type": {
+       "constant_value": "Microsoft.Resources/resourceGroups@2024-03-01"
+      },
+      "parent_id": {
+       "constant_value": "/subscriptions/33333333-3333-3333-3333-333333333333"
+      }
+     },
+     "schema_version": 0
+    },
+    {
+     "address": "azapi_resource.vnet",
+     "mode": "managed",
+     "type": "azapi_resource",
+     "name": "vnet",
+     "provider_config_key": "azapi",
+     "expressions": {
+      "type": {
+       "constant_value": "Microsoft.Network/virtualNetworks@2024-01-01"
+      },
+      "parent_id": {
+       "references": [
+        "azapi_resource.rg.id",
+        "azapi_resource.rg"
+       ]
+      }
+     },
+     "schema_version": 0
+    },
+    {
+     "address": "azapi_resource.nsg",
+     "mode": "managed",
+     "type": "azapi_resource",
+     "name": "nsg",
+     "provider_config_key": "azapi",
+     "expressions": {
+      "type": {
+       "constant_value": "Microsoft.Network/networkSecurityGroups@2024-01-01"
+      },
+      "parent_id": {
+       "references": [
+        "azapi_resource.rg.id",
+        "azapi_resource.rg"
+       ]
+      }
+     },
+     "schema_version": 0
+    },
+    {
+     "address": "azapi_resource.snet",
+     "mode": "managed",
+     "type": "azapi_resource",
+     "name": "snet",
+     "provider_config_key": "azapi",
+     "expressions": {
+      "type": {
+       "constant_value": "Microsoft.Network/virtualNetworks/subnets@2024-01-01"
+      },
+      "parent_id": {
+       "references": [
+        "azapi_resource.vnet.id",
+        "azapi_resource.vnet"
+       ]
+      },
+      "body": {
+       "references": [
+        "azapi_resource.nsg.id",
+        "azapi_resource.nsg"
+       ]
+      }
+     },
+     "schema_version": 0
+    },
+    {
+     "address": "azapi_resource.peer",
+     "mode": "managed",
+     "type": "azapi_resource",
+     "name": "peer",
+     "provider_config_key": "azapi",
+     "expressions": {
+      "type": {
+       "constant_value": "Microsoft.Network/virtualNetworks/virtualNetworkPeerings@2024-01-01"
+      },
+      "parent_id": {
+       "references": [
+        "azapi_resource.vnet.id",
+        "azapi_resource.vnet"
+       ]
+      },
+      "body": {
+       "constant_value": {
+        "properties": {
+         "remoteVirtualNetwork": {
+          "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-hub-net/providers/Microsoft.Network/virtualNetworks/vnet-hub"
+         }
+        }
+       }
+      }
+     },
+     "schema_version": 0
+    },
+    {
+     "address": "azapi_resource.kv",
+     "mode": "managed",
+     "type": "azapi_resource",
+     "name": "kv",
+     "provider_config_key": "azapi",
+     "expressions": {
+      "type": {
+       "constant_value": "Microsoft.KeyVault/vaults@2023-07-01"
+      },
+      "parent_id": {
+       "references": [
+        "azapi_resource.rg.id",
+        "azapi_resource.rg"
+       ]
+      }
+     },
+     "schema_version": 0
+    },
+    {
+     "address": "azapi_resource.pe",
+     "mode": "managed",
+     "type": "azapi_resource",
+     "name": "pe",
+     "provider_config_key": "azapi",
+     "expressions": {
+      "type": {
+       "constant_value": "Microsoft.Network/privateEndpoints@2024-01-01"
+      },
+      "parent_id": {
+       "references": [
+        "azapi_resource.rg.id",
+        "azapi_resource.rg"
+       ]
+      },
+      "body": {
+       "references": [
+        "azapi_resource.snet.id",
+        "azapi_resource.snet",
+        "azapi_resource.kv.id",
+        "azapi_resource.kv"
+       ]
+      }
+     },
+     "schema_version": 0
+    },
+    {
+     "address": "azapi_resource.id",
+     "mode": "managed",
+     "type": "azapi_resource",
+     "name": "id",
+     "provider_config_key": "azapi",
+     "expressions": {
+      "type": {
+       "constant_value": "Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31"
+      },
+      "parent_id": {
+       "references": [
+        "azapi_resource.rg.id",
+        "azapi_resource.rg"
+       ]
+      }
+     },
+     "schema_version": 0
+    },
+    {
+     "address": "azapi_resource.ra",
+     "mode": "managed",
+     "type": "azapi_resource",
+     "name": "ra",
+     "provider_config_key": "azapi",
+     "expressions": {
+      "type": {
+       "constant_value": "Microsoft.Authorization/roleAssignments@2022-04-01"
+      },
+      "parent_id": {
+       "references": [
+        "azapi_resource.kv.id",
+        "azapi_resource.kv"
+       ]
+      },
+      "body": {
+       "references": [
+        "azapi_resource.id.output",
+        "azapi_resource.id"
+       ]
+      }
+     },
+     "schema_version": 0
+    },
+    {
+     "address": "azapi_resource.diag",
+     "mode": "managed",
+     "type": "azapi_resource",
+     "name": "diag",
+     "provider_config_key": "azapi",
+     "expressions": {
+      "type": {
+       "constant_value": "Microsoft.Insights/diagnosticSettings@2021-05-01-preview"
+      },
+      "parent_id": {
+       "references": [
+        "azapi_resource.kv.id",
+        "azapi_resource.kv"
+       ]
+      },
+      "body": {
+       "constant_value": {
+        "properties": {
+         "workspaceId": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-mgmt/providers/Microsoft.OperationalInsights/workspaces/law-central"
+        }
+       }
+      }
+     },
+     "schema_version": 0
+    },
+    {
+     "address": "azapi_resource.lock",
+     "mode": "managed",
+     "type": "azapi_resource",
+     "name": "lock",
+     "provider_config_key": "azapi",
+     "expressions": {
+      "type": {
+       "constant_value": "Microsoft.Authorization/locks@2020-05-01"
+      },
+      "parent_id": {
+       "references": [
+        "azapi_resource.rg.id",
+        "azapi_resource.rg"
+       ]
+      }
+     },
+     "schema_version": 0
+    },
+    {
+     "address": "azapi_update_resource.patch",
+     "mode": "managed",
+     "type": "azapi_update_resource",
+     "name": "patch",
+     "provider_config_key": "azapi",
+     "expressions": {
+      "resource_id": {
+       "references": [
+        "azapi_resource.kv.id",
+        "azapi_resource.kv"
+       ]
+      }
+     },
+     "schema_version": 0
+    }
+   ],
+   "module_calls": {}
+  }
+ }
+}
